@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.modernelectrictattoo.com/sitemap.xml
+Sitemap: https://www.modernelectric.ink/sitemap.xml
 
 # AI and search crawlers
 User-agent: GPTBot
