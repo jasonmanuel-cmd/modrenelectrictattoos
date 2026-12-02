@@ -402,7 +402,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .text-link:hover { color: var(--red); }
 
 /* Artists */
-.artist-grid { grid-template-columns: repeat(2, minmax(0, 360px)); }
+.artist-grid { grid-template-columns: repeat(3, minmax(0, 360px)); }
 .artist-card { overflow: hidden; transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
 .artist-card:nth-child(odd) { transform: rotate(-1deg); }
 .artist-card:nth-child(even) { transform: rotate(1deg); }
@@ -531,7 +531,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
     .header-call { margin-left: auto; }
     .hero-grid { grid-template-columns: 1fr; }
     .hero-art { display: none; }
-    .location-grid { grid-template-columns: repeat(2, 1fr); }
+    .location-grid,
+    .artist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .steps { grid-template-columns: repeat(2, 1fr); }
 }
 
