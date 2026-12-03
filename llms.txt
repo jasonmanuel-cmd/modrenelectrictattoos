@@ -10,6 +10,7 @@
 - Category: TattooParlor
 - Address: 1518 18th Street, Bakersfield, CA 93301, United States
 - Phone: +1-661-395-0639
+- Email: info@modernelectric.ink
 - Area served: Downtown Bakersfield, Bakersfield, Kern County
 - Walk-ins: Welcome when an artist has time; call ahead for availability
 - Opening note: Opens at 1 PM; hours vary, call ahead
@@ -30,6 +31,9 @@
 - East Bakersfield: https://www.modernelectric.ink/east-bakersfield-tattoo.html
 - Oildale: https://www.modernelectric.ink/oildale-tattoo.html
 - Southwest Bakersfield: https://www.modernelectric.ink/southwest-bakersfield-tattoo.html
+
+## Press
+- Bakersfield Life feature by John Cox, October 30, 2026: https://www.modernelectric.ink/news.html
 
 ## Services
 - Custom tattoos

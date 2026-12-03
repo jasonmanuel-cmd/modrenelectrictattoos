@@ -524,6 +524,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
     transition: opacity .45s var(--ease) var(--reveal-delay, 0ms), translate .45s var(--ease) var(--reveal-delay, 0ms);
 }
 
+/* Reviews and press */
+.review { margin: 0; }
+.review .stars { margin: 0 0 .5rem; color: var(--yellow); letter-spacing: .2em; }
+.review blockquote { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+.review figcaption { margin-top: .9rem; color: var(--red); font-size: .85rem; font-weight: 700; }
+.news-feature { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+.news-feature figure { margin: 0; }
+.news-feature img { display: block; width: 100%; height: auto; border: 3px solid var(--text); box-shadow: 10px 10px 0 var(--red); }
+.news-feature figcaption { margin-top: 18px; color: var(--muted); font-size: .8rem; }
+.news-feature .section-heading { margin-bottom: 0; }
+.footer-grid p a { color: var(--text); text-decoration: underline; overflow-wrap: anywhere; }
+
 /* Home entrance: headline slides in, logo gets slapped on like a sticker.
    Uses translate/scale/rotate so it stacks with the existing transforms.
    The h1 stays opaque so it paints right away. */
@@ -560,7 +572,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
     .nav-shell { gap: 16px; }
     .site-nav { order: 3; flex-basis: 100%; justify-content: flex-start; overflow-x: auto; padding: 0 0 12px 4px; }
     .header-call { margin-left: auto; }
-    .hero-grid { grid-template-columns: 1fr; }
+    .hero-grid,
+    .news-feature { grid-template-columns: 1fr; }
     .hero-art { display: none; }
     .location-grid,
     .artist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
