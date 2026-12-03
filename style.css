@@ -524,6 +524,38 @@ button, a { -webkit-tap-highlight-color: transparent; }
     transition: opacity .45s var(--ease) var(--reveal-delay, 0ms), translate .45s var(--ease) var(--reveal-delay, 0ms);
 }
 
+/* Home entrance: headline slides in, logo gets slapped on like a sticker.
+   Uses translate/scale/rotate so it stacks with the existing transforms.
+   The h1 stays opaque so it paints right away. */
+.hero-copy > * { animation: hero-up .5s var(--ease) both; }
+.hero-copy > h1 { animation: hero-slide .6s var(--ease) .08s both; }
+.hero-copy > h1 + p { animation-delay: .22s; }
+.hero-copy > .hero-actions { animation-delay: .34s; }
+.hero-copy > .hero-note { animation-delay: .44s; }
+.hero-logo { animation: logo-slap .55s var(--ease) .3s both; }
+@keyframes hero-up { from { opacity: 0; translate: 0 22px; } }
+@keyframes hero-slide { from { translate: -60px 0; } }
+@keyframes logo-slap { from { opacity: 0; scale: 1.5; rotate: -16deg; } }
+
+/* Artist cards are dealt onto the wall one column after another */
+.artist-card.reveal { opacity: 0; translate: 0 60px; scale: 1.08; rotate: -4deg; }
+.artist-card.reveal:nth-child(even) { rotate: 4deg; }
+.artist-card.reveal.is-in {
+    --deal: 0ms;
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    rotate: 0deg;
+    transition: opacity .3s var(--ease) var(--deal), translate .6s var(--ease) var(--deal),
+        scale .6s var(--ease) var(--deal), rotate .6s var(--ease) var(--deal),
+        transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.artist-card.reveal.is-in:nth-child(3n+2) { --deal: 120ms; }
+.artist-card.reveal.is-in:nth-child(3n) { --deal: 240ms; }
+.artist-card.reveal .artist-photo { scale: 1.18; }
+.artist-card.reveal.is-in .artist-photo { scale: 1; transition: scale .9s var(--ease) var(--deal), filter .3s; }
+.artist-content { position: relative; background: var(--surface); }
+
 @media (max-width: 960px) {
     .nav-shell { gap: 16px; }
     .site-nav { order: 3; flex-basis: 100%; justify-content: flex-start; overflow-x: auto; padding: 0 0 12px 4px; }
@@ -569,4 +601,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     .glitch::after { display: none; }
     *, *::before, *::after { transition: none !important; }
     .reveal { opacity: 1; translate: none; }
+    .hero-copy > *,
+    .hero-copy > h1,
+    .hero-logo { animation: none; }
 }
