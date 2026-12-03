@@ -536,6 +536,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .news-feature .section-heading { margin-bottom: 0; }
 .footer-grid p a { color: var(--text); text-decoration: underline; overflow-wrap: anywhere; }
 
+.footer-bottom a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
 /* Home entrance: headline slides in, logo gets slapped on like a sticker.
    Uses translate/scale/rotate so it stacks with the existing transforms.
    The h1 stays opaque so it paints right away. */
