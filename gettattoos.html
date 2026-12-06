@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get a Tattoo Quote Request | Modern Electric Tattoo Bakersfield</title>
+<meta name="description" content="Tell Modern Electric Tattoo Company about your tattoo idea. Fill out the request slip, then send it to the shop on Instagram with your reference pics.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.modernelectric.ink/gettattoos">
+<meta property="og:title" content="Tell us about your tattoo | Modern Electric">
+<meta property="og:description" content="Fill out the request slip and send it to our artists on Instagram.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.modernelectric.ink/gettattoos">
+<meta property="og:image" content="https://www.modernelectric.ink/images/tattoo-inquiries.jpg">
+<meta property="og:site_name" content="Modern Electric Tattoo Company">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/images/icon.png">
+<link rel="apple-touch-icon" href="/images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion-ish shop counter: loud headline, plain working form
+   IDEA the paper request slip a client fills in at the tattoo counter, flash-sheet styling
+   PICTURE the slip itself, large, with a live "ticket" preview that builds as they type
+   COLOUR matches modernelectric.ink: #0a0a0a ground, #f5f5f5 ink, red #ff2a2a, yellow tag #ffe81a
+   TYPE Bebas Neue display + Space Grotesk text (same as the shop site)
+   LAYOUT laptop: slip left, live ticket right (sticky); phone: title, slip, ticket below */
+:root{color-scheme:dark;--bg:#0a0a0a;--ink:#f5f5f5;--paper:#f5f5f5;--pink:#151515;--dim:#b3b3b3;--yel:#ffe81a;--red:#ff2a2a;--line:#333}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk","Segoe UI",Arial,sans-serif;overflow-x:clip}
+.tick{background:var(--red);color:#fff;font:400 16px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.12em;white-space:nowrap;overflow:hidden;padding:9px 0;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 9px)}
+.tick span{display:inline-block;padding-left:100%;animation:run 38s linear infinite}
+@keyframes run{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.tick span{animation:none;padding-left:16px}}
+.mast{background:#000;border-bottom:1px solid var(--line);padding-block:14px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.mast .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.mark{font:400 clamp(24px,3.4vw,32px)/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.06em;color:var(--ink);text-decoration:none}
+.mark b{color:var(--red);font-weight:400}
+.call{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;background:var(--red);color:#fff;font:400 20px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.1em;text-decoration:none;box-shadow:5px 5px 0 var(--ink)}
+.tag{display:inline-block;background:var(--yel);color:#000;font:400 18px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.12em;padding:7px 10px 5px;margin-bottom:14px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:linear-gradient(180deg,#141414,#0a0a0a);color:var(--ink);border-bottom:6px solid var(--yel)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
+h1{font-family:"Bebas Neue",Impact,"Arial Narrow Bold",sans-serif;font-weight:400;font-size:clamp(46px,7.5vw,84px);line-height:.95;letter-spacing:.01em;margin:0}
+.top p{margin:10px 0 0;font-size:17px;max-width:56ch}
+.shop{font-size:15px;text-align:right;line-height:1.45;color:var(--dim)}
+.shop b{display:block;font:400 22px/1.2 "Bebas Neue",Impact,sans-serif;letter-spacing:.08em;color:var(--ink)}
+.bolt{width:64px;height:64px;display:block;margin-left:auto;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.slip{background:var(--paper);color:#151413;border-radius:6px;padding:clamp(18px,3vw,32px);box-shadow:0 0 0 2px #151413 inset,0 0 0 6px var(--paper) inset,0 0 0 7px #151413 inset}
+.q{margin:0 0 22px}
+.q:last-child{margin-bottom:0}
+label.h,.h{display:block;font-weight:700;font-size:16px;margin-bottom:8px}
+.h small{font-weight:400;color:#5c5650}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;color:#151413;background:#fff;border:2px solid #151413;border-radius:6px;padding:10px 12px;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,.chips label:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:2px solid #151413;border-radius:999px;background:#fff;cursor:pointer;font-weight:500;font-size:15px}
+.chips label:hover{background:#fff6c4}
+.chips input:checked+span{font-weight:700}
+.chips label:has(input:checked){background:#151413;color:var(--yel)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.err{color:var(--red);font-weight:700;font-size:15px;min-height:1.2em;margin:4px 0 0}
+.go{width:calc(100% - 5px);min-height:54px;margin-top:6px;border:0;border-radius:0;background:var(--red);color:#fff;font:400 24px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.1em;cursor:pointer;box-shadow:5px 5px 0 #151413}
+.go:hover{background:#c22622}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}
+.ticket{background:var(--pink);border:2px dashed var(--line);border-radius:6px;padding:20px}
+.ticket h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:30px;letter-spacing:.04em;margin:0 0 4px;color:var(--yel)}
+.ticket .sub{color:var(--dim);font-size:14px;margin:0 0 14px}
+#msg{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;background:#0b0b0a;border:1px solid var(--line);border-radius:6px;padding:14px;min-height:180px;margin:0}
+.steps{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+.steps i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--yel);color:#111;display:grid;place-items:center;font-weight:700}
+.acts{display:grid;gap:10px;margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:0;font:400 21px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.1em;box-shadow:5px 5px 0 var(--ink);margin-right:5px;text-decoration:none;cursor:pointer;border:2px solid var(--yel)}
+.btn.y{background:var(--yel);color:#111}
+.btn.o{background:transparent;color:var(--yel)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.note{color:var(--dim);font-size:14px;margin:12px 0 0}
+.status{color:var(--yel);font-weight:700;font-size:15px;min-height:1.3em;margin:10px 0 0}
+.foot{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:560px){.top .wrap{grid-template-columns:minmax(0,1fr)}.shop{text-align:left}.bolt{display:none}.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="tick" aria-hidden="true"><span>Walk-ins welcome ✶ Custom ✶ Flash ✶ Cover-ups ✶ 1518 18th St, Bakersfield ✶ Since 2011 ✶ Call (661) 395-0639 ✶ Walk-ins welcome ✶ Custom ✶ Flash ✶ Cover-ups</span></div>
+<div class="mast"><div class="wrap"><a class="mark" href="https://www.modernelectric.ink/">Modern <b>Electric</b> Tattoo Co.</a><a class="call" href="tel:+16613950639">Call the shop</a></div></div>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <span class="tag">Downtown Bakersfield · Since 2011</span>
+      <h1>Tell us about your tattoo.</h1>
+      <p>Fill this out, then send it to us in an Instagram DM with your reference pics. An artist will get back to you with a price and the next opening.</p>
+    </div>
+    <div class="shop">
+      <b>Custom · Flash · Cover-ups</b>
+      1518 18th St, Bakersfield<br>(661) 395-0639 · walk-ins daily from 1 PM
+    </div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap grid">
+    <form class="slip" id="f" novalidate>
+      <div class="q">
+        <label class="h" for="idea">What do you want? <small>(the idea, in your own words)</small></label>
+        <textarea id="idea" placeholder="e.g. a black and grey rose with my daughter's name in script"></textarea>
+      </div>
+      <div class="q">
+        <span class="h">Where on your body?</span>
+        <div class="chips" id="place"></div>
+      </div>
+      <div class="q">
+        <span class="h">About how big?</span>
+        <div class="chips" id="size"></div>
+      </div>
+      <div class="q">
+        <span class="h">Color or black and grey?</span>
+        <div class="chips" id="ink"></div>
+      </div>
+      <div class="q">
+        <span class="h">Is this a cover-up or rework?</span>
+        <div class="chips" id="cover"></div>
+      </div>
+      <div class="q">
+        <span class="h">When do you want it?</span>
+        <div class="chips" id="when"></div>
+      </div>
+      <div class="q">
+        <span class="h">Any artist in mind?</span>
+        <div class="chips" id="artist"></div>
+      </div>
+      <div class="q">
+        <span class="h">Budget <small>(optional)</small></span>
+        <div class="chips" id="budget"></div>
+      </div>
+      <div class="q">
+        <span class="h">Want to talk it over with the artist first?</span>
+        <div class="chips" id="consult"></div>
+      </div>
+      <div class="q two">
+        <div><label class="h" for="nm">Your name</label><input type="text" id="nm" autocomplete="given-name"></div>
+        <div><label class="h" for="ph">Phone <small>(optional)</small></label><input type="tel" id="ph" autocomplete="tel" inputmode="tel"></div>
+      </div>
+      <p class="err" id="err" aria-live="polite"></p>
+      <button class="go" type="submit">Get my request ready</button>
+    </form>
+
+    <aside class="side">
+      <div class="ticket">
+        <h2>Your request</h2>
+        <p class="sub">This builds as you fill in the form.</p>
+        <pre id="msg"></pre>
+        <ol class="steps">
+          <li><i>1</i><span>Tap <b>Copy my request</b>.</span></li>
+          <li><i>2</i><span>Open our Instagram DMs and paste it in.</span></li>
+          <li><i>3</i><span>Add your reference pics and a photo of the spot.</span></li>
+        </ol>
+        <div class="acts">
+          <button class="btn y" type="button" id="copy" disabled>Copy my request</button>
+          <a class="btn o" id="dm" href="https://ig.me/m/modern_electric_tattoo_company">Message us on Instagram</a>
+        </div>
+        <p class="status" id="st" aria-live="polite"></p>
+        <p class="note">Instagram: @modern_electric_tattoo_company. Rather talk? Call (661) 395-0639. We don't have a piercer right now.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="band foot">
+  <div class="wrap"><span>Modern Electric Tattoo Co. · 1518 18th St, Downtown Bakersfield, CA 93301</span><span>Open daily · walk-ins from 1 PM</span></div>
+</footer>
+
+<script>
+{
+const OPTS={
+  place:["Arm","Forearm","Hand","Leg","Calf","Chest","Back","Ribs","Neck","Other"],
+  size:["Palm size or smaller","Hand size","Half sleeve or larger","Not sure"],
+  ink:["Black and grey","Color","Not sure"],
+  cover:["No, fresh skin","Cover-up","Rework or touch-up"],
+  when:["As soon as possible","This month","Next 1–3 months","Just getting a price"],
+  artist:["No preference","@tattooerbv","@__brentwood__","@1_dogg","@tatts_by_sam","@brian_metc"],
+  budget:["Under $150","$150–$400","$400–$800","$800+","Not sure"],
+  consult:["No, messages are fine","FaceTime","Zoom","Phone call","In person at the shop"]
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+for(const k in OPTS){$(k).innerHTML=OPTS[k].map((o,i)=>`<label><input type="radio" name="${k}" id="${k}${i}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("")}
+const val=k=>(document.querySelector(`input[name="${k}"]:checked`)||{}).value||"";
+const KEY="me-intake-draft";
+function state(){const s={idea:$("idea").value.trim(),nm:$("nm").value.trim(),ph:$("ph").value.trim()};for(const k in OPTS)s[k]=val(k);return s}
+function build(s){
+  const L=[];
+  L.push("Hi Modern Electric! Tattoo request:");
+  L.push("");
+  L.push("Idea: "+(s.idea||"—"));
+  L.push("Placement: "+(s.place||"—"));
+  L.push("Size: "+(s.size||"—"));
+  L.push("Ink: "+(s.ink||"—"));
+  if(s.cover&&s.cover!=="No, fresh skin")L.push("Type: "+s.cover);
+  L.push("When: "+(s.when||"—"));
+  if(s.artist&&s.artist!=="No preference")L.push("Artist: "+s.artist);
+  if(s.budget)L.push("Budget: "+s.budget);
+  if(s.consult&&s.consult!=="No, messages are fine")L.push("Consult: I'd like a "+s.consult.replace("In person at the shop","visit to the shop")+" consult first");
+  L.push("");
+  L.push("Name: "+(s.nm||"—")+(s.ph?" · Phone: "+s.ph:""));
+  L.push("(Reference pics attached)");
+  return L.join("\n");
+}
+function render(){
+  const s=state();
+  $("msg").textContent=build(s);
+  try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
+}
+function restore(){
+  let s=null;try{s=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  if(!s)return;
+  $("idea").value=s.idea||"";$("nm").value=s.nm||"";$("ph").value=s.ph||"";
+  for(const k in OPTS){if(!s[k])continue;const el=[...document.querySelectorAll(`input[name="${k}"]`)].find(i=>i.value===s[k]);if(el)el.checked=true}
+}
+let ready=false;
+$("f").addEventListener("input",()=>{render();if(ready){ready=false;$("copy").disabled=true;$("st").textContent="You changed something. Tap the red button again."}});
+$("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const s=state(),miss=[];
+  if(!s.idea)miss.push("your idea");if(!s.place)miss.push("placement");if(!s.size)miss.push("size");if(!s.nm)miss.push("your name");
+  if(miss.length){$("err").textContent="Please add "+miss.join(", ")+".";return}
+  $("err").textContent="";render();ready=true;$("copy").disabled=false;
+  $("st").textContent="Ready. Copy it, then send it to us on Instagram.";
+  if(window.matchMedia("(max-width:860px)").matches)$("msg").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("copy").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText($("msg").textContent);$("st").textContent="Copied. Now tap Message us on Instagram and paste it."}
+  catch(e){
+    const r=document.createRange();r.selectNodeContents($("msg"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);
+    $("st").textContent="Your request is highlighted. Copy it, then message us on Instagram.";
+  }
+});
+restore();render();
+}
+</script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body></html>

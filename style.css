@@ -538,6 +538,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .footer-bottom a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
+/* Tattoo inquiry banner */
+.inquiry-banner { padding: 40px 0 8px; }
+.inquiry-link { display: block; max-width: 640px; margin: 0 auto; border: 3px solid var(--text); box-shadow: 10px 10px 0 var(--red); transition: translate .2s, box-shadow .2s; }
+.inquiry-link img { display: block; width: 100%; height: auto; }
+.inquiry-link:hover, .inquiry-link:focus-visible { translate: -3px -3px; box-shadow: 13px 13px 0 var(--red); }
+
 /* Home entrance: headline slides in, logo gets slapped on like a sticker.
    Uses translate/scale/rotate so it stacks with the existing transforms.
    The h1 stays opaque so it paints right away. */

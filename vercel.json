@@ -1,4 +1,5 @@
 {
+  "rewrites": [{ "source": "/gettattoos", "destination": "/gettattoos.html" }],
   "redirects": [
     {
       "source": "/:path*",
