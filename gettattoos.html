@@ -17,97 +17,65 @@
 <link rel="icon" type="image/png" href="/images/icon.png">
 <link rel="apple-touch-icon" href="/images/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/style.css">
 <style>
-/* VOICE occasion-ish shop counter: loud headline, plain working form
-   IDEA the paper request slip a client fills in at the tattoo counter, flash-sheet styling
-   PICTURE the slip itself, large, with a live "ticket" preview that builds as they type
-   COLOUR matches modernelectric.ink: #0a0a0a ground, #f5f5f5 ink, red #ff2a2a, yellow tag #ffe81a
-   TYPE Bebas Neue display + Space Grotesk text (same as the shop site)
-   LAYOUT laptop: slip left, live ticket right (sticky); phone: title, slip, ticket below */
-:root{color-scheme:dark;--bg:#0a0a0a;--ink:#f5f5f5;--paper:#f5f5f5;--pink:#151515;--dim:#b3b3b3;--yel:#ffe81a;--red:#ff2a2a;--line:#333}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk","Segoe UI",Arial,sans-serif;overflow-x:clip}
-.tick{background:var(--red);color:#fff;font:400 16px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.12em;white-space:nowrap;overflow:hidden;padding:9px 0;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 9px)}
-.tick span{display:inline-block;padding-left:100%;animation:run 38s linear infinite}
-@keyframes run{to{transform:translateX(-100%)}}
-@media(prefers-reduced-motion:reduce){.tick span{animation:none;padding-left:16px}}
-.mast{background:#000;border-bottom:1px solid var(--line);padding-block:14px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.mast .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
-.mark{font:400 clamp(24px,3.4vw,32px)/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.06em;color:var(--ink);text-decoration:none}
-.mark b{color:var(--red);font-weight:400}
-.call{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;background:var(--red);color:#fff;font:400 20px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.1em;text-decoration:none;box-shadow:5px 5px 0 var(--ink)}
-.tag{display:inline-block;background:var(--yel);color:#000;font:400 18px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.12em;padding:7px 10px 5px;margin-bottom:14px}
-.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1180px;margin:0 auto}
-.top{background:linear-gradient(180deg,#141414,#0a0a0a);color:var(--ink);border-bottom:6px solid var(--yel)}
-.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
-h1{font-family:"Bebas Neue",Impact,"Arial Narrow Bold",sans-serif;font-weight:400;font-size:clamp(46px,7.5vw,84px);line-height:.95;letter-spacing:.01em;margin:0}
-.top p{margin:10px 0 0;font-size:17px;max-width:56ch}
-.shop{font-size:15px;text-align:right;line-height:1.45;color:var(--dim)}
-.shop b{display:block;font:400 22px/1.2 "Bebas Neue",Impact,sans-serif;letter-spacing:.08em;color:var(--ink)}
-.bolt{width:64px;height:64px;display:block;margin-left:auto;margin-bottom:8px}
-.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
-.slip{background:var(--paper);color:#151413;border-radius:6px;padding:clamp(18px,3vw,32px);box-shadow:0 0 0 2px #151413 inset,0 0 0 6px var(--paper) inset,0 0 0 7px #151413 inset}
-.q{margin:0 0 22px}
-.q:last-child{margin-bottom:0}
-label.h,.h{display:block;font-weight:700;font-size:16px;margin-bottom:8px}
+/* Request form: uses the site's tokens (style.css) so it matches every other page */
+.gt-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:start}
+.slip{background:var(--bone);color:#151413;padding:clamp(18px,3vw,32px);border:3px solid var(--text);box-shadow:10px 10px 0 var(--red)}
+.q{margin:0 0 22px}.q:last-child{margin-bottom:0}
+.slip label.h,.slip .h{display:block;font-weight:700;font-size:16px;margin-bottom:8px}
 .h small{font-weight:400;color:#5c5650}
-input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;color:#151413;background:#fff;border:2px solid #151413;border-radius:6px;padding:10px 12px;min-height:46px}
-textarea{min-height:110px;resize:vertical}
-input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,.chips label:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.slip input[type=text],.slip input[type=tel],.slip textarea{width:100%;font:inherit;font-size:16px;color:#151413;background:#fff;border:2px solid #151413;border-radius:0;padding:10px 12px;min-height:46px}
+.slip textarea{min-height:110px;resize:vertical}
+.slip input:focus-visible,.slip textarea:focus-visible,.slip button:focus-visible,.chips label:focus-within,.ticket .btn:focus-visible,#thanks button:focus-visible,#thanks a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips input{position:absolute;opacity:0;width:1px;height:1px}
-.chips label{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:2px solid #151413;border-radius:999px;background:#fff;cursor:pointer;font-weight:500;font-size:15px}
-.chips label:hover{background:#fff6c4}
+.chips label{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:2px solid #151413;background:#fff;cursor:pointer;font-weight:500;font-size:15px;transition:translate .15s}
+.chips label:hover{background:#fff6c4;translate:-1px -1px}
 .chips input:checked+span{font-weight:700}
-.chips label:has(input:checked){background:#151413;color:var(--yel)}
+.chips label:has(input:checked){background:#151413;color:var(--yellow)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.err{color:var(--red);font-weight:700;font-size:15px;min-height:1.2em;margin:4px 0 0}
-.go{width:calc(100% - 5px);min-height:54px;margin-top:6px;border:0;border-radius:0;background:var(--red);color:#fff;font:400 24px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.1em;cursor:pointer;box-shadow:5px 5px 0 #151413}
+.err{color:#b00;font-weight:700;font-size:15px;min-height:1.2em;margin:4px 0 0}
+.go{width:calc(100% - 5px);min-height:54px;margin-top:6px;border:0;background:var(--red);color:#fff;font:400 24px/1 var(--heading);letter-spacing:.1em;cursor:pointer;box-shadow:5px 5px 0 #151413}
 .go:hover{background:#c22622}
-.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}
-.ticket{background:var(--pink);border:2px dashed var(--line);border-radius:6px;padding:20px}
-.ticket h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:30px;letter-spacing:.04em;margin:0 0 4px;color:var(--yel)}
-.ticket .sub{color:var(--dim);font-size:14px;margin:0 0 14px}
-#msg{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;background:#0b0b0a;border:1px solid var(--line);border-radius:6px;padding:14px;min-height:180px;margin:0}
-.steps{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
-.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
-.steps i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--yel);color:#111;display:grid;place-items:center;font-weight:700}
+.side{position:sticky;top:96px}
+.ticket{background:var(--surface);border:2px dashed var(--line);padding:20px}
+.ticket h2{font-family:var(--heading);font-weight:400;font-size:30px;letter-spacing:.04em;margin:0 0 4px;color:var(--yellow)}
+.ticket .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+#msg{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;background:var(--ink);border:1px solid var(--line);padding:14px;min-height:180px;margin:0;font-family:var(--body)}
+.steps-list{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.steps-list li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+.steps-list i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:#111;display:grid;place-items:center;font-weight:700}
 .acts{display:grid;gap:10px;margin-top:16px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:0;font:400 21px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.1em;box-shadow:5px 5px 0 var(--ink);margin-right:5px;text-decoration:none;cursor:pointer;border:2px solid var(--yel)}
-.btn.y{background:var(--yel);color:#111}
-.btn.o{background:transparent;color:var(--yel)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;font:400 21px/1 var(--heading);letter-spacing:.1em;box-shadow:5px 5px 0 var(--text);margin-right:5px;text-decoration:none;cursor:pointer;border:2px solid var(--yellow);padding:0 16px}
+.btn.y{background:var(--yellow);color:#111}
+.btn.o{background:transparent;color:var(--yellow)}
 .btn:disabled{opacity:.4;cursor:not-allowed}
-.note{color:var(--dim);font-size:14px;margin:12px 0 0}
-.status{color:var(--yel);font-weight:700;font-size:15px;min-height:1.3em;margin:10px 0 0}
-.foot{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
-.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static}}
-@media(max-width:560px){.top .wrap{grid-template-columns:minmax(0,1fr)}.shop{text-align:left}.bolt{display:none}.two{grid-template-columns:minmax(0,1fr)}}
+.note{color:var(--muted);font-size:14px;margin:12px 0 0}
+.note a{color:var(--text);text-decoration:underline}
+.status{color:var(--yellow);font-weight:700;font-size:15px;min-height:1.3em;margin:10px 0 0}
+#thanks{border:3px solid var(--text);background:var(--surface);color:var(--text);padding:0;max-width:min(520px,calc(100vw - 32px));width:100%;box-shadow:10px 10px 0 var(--red);margin:auto}
+#thanks::backdrop{background:rgba(0,0,0,.82)}
+.thanks-body{padding:clamp(22px,4vw,34px)}
+.thanks-body .tag{display:inline-block;background:var(--yellow);color:#000;font:400 18px/1 var(--heading);letter-spacing:.12em;padding:7px 10px 5px;margin-bottom:14px}
+.thanks-body h2{font-family:var(--heading);font-weight:400;font-size:clamp(40px,8vw,56px);line-height:.95;margin:0 0 10px}
+.thanks-body p{margin:0 0 12px;color:var(--text)}
+.thanks-body .steps-list{margin:14px 0 4px}
+#thanks .acts{margin-top:18px}
+#thanks .x{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer}
+@media(max-width:860px){.gt-grid{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<div class="tick" aria-hidden="true"><span>Walk-ins welcome ✶ Custom ✶ Flash ✶ Cover-ups ✶ 1518 18th St, Bakersfield ✶ Since 2011 ✶ Call (661) 395-0639 ✶ Walk-ins welcome ✶ Custom ✶ Flash ✶ Cover-ups</span></div>
-<div class="mast"><div class="wrap"><a class="mark" href="https://www.modernelectric.ink/">Modern <b>Electric</b> Tattoo Co.</a><a class="call" href="tel:+16613950639">Call the shop</a></div></div>
-<header class="band top">
-  <div class="wrap">
-    <div>
-      <span class="tag">Downtown Bakersfield · Since 2011</span>
-      <h1>Tell us about your tattoo.</h1>
-      <p>Fill this out, then send it to us in an Instagram DM with your reference pics. An artist will get back to you with a price and the next opening.</p>
-    </div>
-    <div class="shop">
-      <b>Custom · Flash · Cover-ups</b>
-      1518 18th St, Bakersfield<br>(661) 395-0639 · walk-ins daily from 1 PM
-    </div>
-  </div>
-</header>
-
-<main class="band">
-  <div class="wrap grid">
-    <form class="slip" id="f" novalidate>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="nav-shell"><a class="brand" href="/" aria-label="Modern Electric Tattoo Company home"><img class="brand-logo" src="images/logo.webp" alt="Modern Electric Tattoo Company logo" width="148" height="58"></a><nav class="site-nav" aria-label="Main navigation"><a href="/#artists">Artists</a><a href="/#services">Services</a><a href="/#booking">Booking</a><a href="/#about">About</a><a href="/#faq">FAQ</a><a href="/#contact">Contact</a></nav><a class="header-call" href="tel:6613950639">Call the Shop</a></div></header>
+<main id="main">
+<section class="subpage-hero"><div class="container"><p class="breadcrumb"><a href="/">Home</a> / Get a tattoo</p><h1>Tell us about your tattoo.</h1><p>Fill this out and we get it right away. Then send it to us in an Instagram DM with your reference pics. An artist will get back to you with a price and the next opening.</p></div></section>
+<section class="section"><div class="container gt-grid">
+<form class="slip" id="f" novalidate>
       <div class="q">
         <label class="h" for="idea">What do you want? <small>(the idea, in your own words)</small></label>
         <textarea id="idea" placeholder="e.g. a black and grey rose with my daughter's name in script"></textarea>
@@ -152,13 +120,12 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,
       <p class="err" id="err" aria-live="polite"></p>
       <button class="go" type="submit">Get my request ready</button>
     </form>
-
-    <aside class="side">
+<aside class="side">
       <div class="ticket">
         <h2>Your request</h2>
         <p class="sub">This builds as you fill in the form.</p>
         <pre id="msg"></pre>
-        <ol class="steps">
+        <ol class="steps-list">
           <li><i>1</i><span>Tap <b>Copy my request</b>.</span></li>
           <li><i>2</i><span>Open our Instagram DMs and paste it in.</span></li>
           <li><i>3</i><span>Add your reference pics and a photo of the spot.</span></li>
@@ -171,13 +138,28 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,
         <p class="note">Instagram: @modern_electric_tattoo_company. Rather talk? Call (661) 395-0639. We don't have a piercer right now. When you tap the red button, the shop also receives your request so we can follow up. See our <a href="/privacy.html" style="color:inherit">Privacy Policy</a>.</p>
       </div>
     </aside>
-  </div>
+</div></section>
 </main>
-
-<footer class="band foot">
-  <div class="wrap"><span>Modern Electric Tattoo Co. · 1518 18th St, Downtown Bakersfield, CA 93301</span><span>Open daily · walk-ins from 1 PM</span></div>
-</footer>
-
+<dialog id="thanks" aria-labelledby="thanks-title">
+  <div class="thanks-body">
+    <span class="tag">Request sent</span>
+    <h2 id="thanks-title">Thank you<span id="thanks-name"></span>.</h2>
+    <p>We got your tattoo request. An artist will reach out with a price and the next opening.</p>
+    <p><b>To speed things up:</b></p>
+    <ol class="steps-list">
+      <li><i>1</i><span>Tap <b>Copy my request</b>.</span></li>
+      <li><i>2</i><span>Open our Instagram DMs and paste it in.</span></li>
+      <li><i>3</i><span>Add your reference pics and a photo of the spot.</span></li>
+    </ol>
+    <div class="acts">
+      <button class="btn y" type="button" id="copy2">Copy my request</button>
+      <a class="btn o" href="https://ig.me/m/modern_electric_tattoo_company">Message us on Instagram</a>
+    </div>
+    <p class="status" id="st2" aria-live="polite"></p>
+    <button class="x" type="button" id="close-thanks">Close</button>
+  </div>
+</dialog>
+<footer class="site-footer"><div class="container footer-grid"><div><h2>Modern Electric Tattoo Company</h2><p>1518 18th Street · Bakersfield, CA 93301 · (661) 395-0639 · <a href="mailto:info@modernelectric.ink">info@modernelectric.ink</a></p></div><nav class="footer-links" aria-label="Footer navigation"><a href="/">Home</a><a href="/#artists">Artists</a><a href="/#booking">Booking</a><a href="/#contact">Contact</a><a href="/flash-tattoos.html">Flash tattoos and walk-ins</a><a href="/cover-ups-tattoo.html">Tattoo cover-ups</a><a href="/downtown-bakersfield-tattoo.html">Downtown Bakersfield</a><a href="/east-bakersfield-tattoo.html">East Bakersfield</a><a href="/oildale-tattoo.html">Oildale</a><a href="/southwest-bakersfield-tattoo.html">Southwest Bakersfield</a><a href="/news.html">News</a></nav></div><div class="container footer-bottom">© 2026 Modern Electric Tattoo Company. · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a></div></footer>
 <script>
 {
 const OPTS={
@@ -238,7 +220,7 @@ $("f").addEventListener("submit",e=>{
   const s=state(),miss=[];
   if(!s.idea)miss.push("your idea");if(!s.place)miss.push("placement");if(!s.size)miss.push("size");if(!s.nm)miss.push("your name");
   if(miss.length){$("err").textContent="Please add "+miss.join(", ")+".";return}
-  $("err").textContent="";render();sendLead(s);ready=true;$("copy").disabled=false;
+  $("err").textContent="";render();sendLead(s);showThanks(s);ready=true;$("copy").disabled=false;
   $("st").textContent="Ready. Copy it, then send it to us on Instagram.";
   if(window.matchMedia("(max-width:860px)").matches)$("msg").scrollIntoView({behavior:"smooth",block:"start"});
 });
@@ -249,6 +231,18 @@ $("copy").addEventListener("click",async()=>{
     $("st").textContent="Your request is highlighted. Copy it, then message us on Instagram.";
   }
 });
+function showThanks(s){
+  const d=$("thanks");if(!d||!d.showModal)return;
+  $("thanks-name").textContent=s.nm?", "+s.nm:"";
+  $("st2").textContent="";
+  if(!d.open)d.showModal();
+}
+$("close-thanks").addEventListener("click",()=>$("thanks").close());
+$("thanks").addEventListener("click",e=>{if(e.target===$("thanks"))$("thanks").close()});
+$("copy2").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText($("msg").textContent);$("st2").textContent="Copied. Now tap Message us on Instagram and paste it."}
+  catch(e){$("st2").textContent="Could not copy. Close this window and copy your request from the page."}
+});
 restore();render();
 }
 </script>
@@ -256,4 +250,5 @@ restore();render();
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
-</body></html>
+</body>
+</html>
