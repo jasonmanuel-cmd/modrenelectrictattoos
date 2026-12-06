@@ -148,6 +148,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,
         <div><label class="h" for="nm">Your name</label><input type="text" id="nm" autocomplete="given-name"></div>
         <div><label class="h" for="ph">Phone <small>(optional)</small></label><input type="tel" id="ph" autocomplete="tel" inputmode="tel"></div>
       </div>
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website <input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
       <p class="err" id="err" aria-live="polite"></p>
       <button class="go" type="submit">Get my request ready</button>
     </form>
@@ -167,7 +168,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,
           <a class="btn o" id="dm" href="https://ig.me/m/modern_electric_tattoo_company">Message us on Instagram</a>
         </div>
         <p class="status" id="st" aria-live="polite"></p>
-        <p class="note">Instagram: @modern_electric_tattoo_company. Rather talk? Call (661) 395-0639. We don't have a piercer right now.</p>
+        <p class="note">Instagram: @modern_electric_tattoo_company. Rather talk? Call (661) 395-0639. We don't have a piercer right now. When you tap the red button, the shop also receives your request so we can follow up. See our <a href="/privacy.html" style="color:inherit">Privacy Policy</a>.</p>
       </div>
     </aside>
   </div>
@@ -224,6 +225,12 @@ function restore(){
   $("idea").value=s.idea||"";$("nm").value=s.nm||"";$("ph").value=s.ph||"";
   for(const k in OPTS){if(!s[k])continue;const el=[...document.querySelectorAll(`input[name="${k}"]`)].find(i=>i.value===s[k]);if(el)el.checked=true}
 }
+const LEAD_URL="https://script.google.com/macros/s/AKfycbwQKZqMa3bGzj--xo6SKNGY__-oQGZ0Cw29XFhdtemktbVXGg8MlZeF_xUBvuSrDpGN/exec";
+function sendLead(s){
+  if(!LEAD_URL)return;
+  const body=JSON.stringify({nm:s.nm,ph:s.ph,idea:s.idea,place:s.place,size:s.size,ink:s.ink,cover:s.cover,when:s.when,artist:s.artist,budget:s.budget,consult:s.consult,website:$("hp").value});
+  try{fetch(LEAD_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body,keepalive:true}).catch(()=>{})}catch(e){}
+}
 let ready=false;
 $("f").addEventListener("input",()=>{render();if(ready){ready=false;$("copy").disabled=true;$("st").textContent="You changed something. Tap the red button again."}});
 $("f").addEventListener("submit",e=>{
@@ -231,7 +238,7 @@ $("f").addEventListener("submit",e=>{
   const s=state(),miss=[];
   if(!s.idea)miss.push("your idea");if(!s.place)miss.push("placement");if(!s.size)miss.push("size");if(!s.nm)miss.push("your name");
   if(miss.length){$("err").textContent="Please add "+miss.join(", ")+".";return}
-  $("err").textContent="";render();ready=true;$("copy").disabled=false;
+  $("err").textContent="";render();sendLead(s);ready=true;$("copy").disabled=false;
   $("st").textContent="Ready. Copy it, then send it to us on Instagram.";
   if(window.matchMedia("(max-width:860px)").matches)$("msg").scrollIntoView({behavior:"smooth",block:"start"});
 });
