@@ -626,3 +626,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     .hero-copy > h1,
     .hero-logo { animation: none; }
 }
+
+/* Keep the directions map inside the narrow contact grid. */
+.contact-grid > .contact-panel { min-width: 0; overflow-wrap: anywhere; }
+.contact-grid .map-frame { min-width: 0; width: 100%; max-width: 100%; }
